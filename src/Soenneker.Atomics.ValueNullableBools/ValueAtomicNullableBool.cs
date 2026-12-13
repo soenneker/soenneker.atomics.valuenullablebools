@@ -123,7 +123,8 @@ public struct ValueAtomicNullableBool
     /// <param name="value">Replacement value stored only when the expected value matches.</param>
     /// <returns>true if the requested update was applied; otherwise, false.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public bool TrySet(bool value) => _state.CompareExchange(value ? _true : _false, _null) == _null;
+    public bool TrySet(bool value) =>
+        _state.Read() == _null && _state.TryCompareExchange(value ? _true : _false, _null);
 
     /// <summary>
     /// Attempts to transition the state from <paramref name="expected"/> to
